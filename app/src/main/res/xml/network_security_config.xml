@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <base-config cleartextTrafficPermitted="false"/>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- 10.0.2.2 = PC anfitrión visto desde el emulador de Android.
+             Si pruebas con celular físico, agrega aquí la IP de tu PC
+             (ejemplo: <domain includeSubdomains="true">172.16.1.111</domain>) -->
+        <domain includeSubdomains="true">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>
