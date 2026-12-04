@@ -1,0 +1,8 @@
+
+com.alejo.lab10.SeriesCrudTest:.
+
+Time: 169.082
+
+OK (1 test)
+
+
