@@ -1,4 +1,4 @@
-package com.alejo.lab10
+vmopackage com.alejo.lab10
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
