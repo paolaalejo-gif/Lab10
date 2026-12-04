@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+val propiedadesLocales = Properties().apply {
+    val archivo = rootProject.file("local.properties")
+    if (archivo.exists()) archivo.inputStream().use { load(it) }
+}
+val booksApiKey = (providers.gradleProperty("BOOKS_API_KEY").orNull
+    ?: propiedadesLocales.getProperty("BOOKS_API_KEY", ""))
+    .replace("\\", "\\\\").replace("\"", "\\\"")
 
 android {
     namespace = "com.alejo.bookshelf"
@@ -13,6 +23,7 @@ android {
         applicationId = "com.alejo.bookshelf"
         minSdk = 24
         targetSdk = 37
+        buildConfigField("String", "BOOKS_API_KEY", "\"$booksApiKey\"")
         versionCode = 1
         versionName = "1.0"
 
@@ -32,6 +43,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
