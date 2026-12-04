@@ -1,0 +1,8 @@
+﻿3.2. Navegación y Layout de la Aplicación (SeriesApp.kt)
+========================================================
+
+SeriesApp organiza la interfaz con Scaffold e incorpora la barra superior, la barra inferior, el botón flotante y el contenido de las pantallas. rememberNavController permite controlar el destino actual. La barra superior muestra SERIES APP, mientras que la barra inferior permite cambiar entre Inicio y Series y actualiza la opción seleccionada según la ruta.
+
+El botón flotante se muestra en el listado de Series y abre serieNuevo para registrar una serie. NavHost define inicio, series, serieNuevo, serieVer/{id} y serieDel/{id}. Los argumentos id se reciben como enteros y se entregan a las funciones de edición o eliminación.
+
+En nuestro proyecto la creación de Retrofit se centralizó en ApiClient.kt, que configura http://10.0.2.2:8000/, añade GsonConverterFactory y crea SerieApiService. SeriesApp obtiene este servicio mediante remember { ApiClient.series } y lo comparte con las pantallas. Así, la configuración de la conexión se mantiene en un solo lugar y las pantallas utilizan el mismo servicio.

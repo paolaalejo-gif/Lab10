@@ -1,0 +1,10 @@
+﻿3.1. Pantalla de Series y Edición (ScreenSeries.kt)
+===================================================
+
+En ScreenSeries.kt se implementaron las vistas de listado, creación o edición y eliminación de series. Los imports incorporan los componentes de Compose, navegación, modelos, servicio Retrofit y corrutinas.
+
+ContenidoSeriesListado ejecuta selectSeries dentro de LaunchedEffect al abrir el listado o solicitar una actualización. Los datos recibidos reemplazan la lista del estado, y LazyColumn dibuja una tarjeta por registro con su ID, nombre, categoría, calificación y fecha. Los botones de editar y eliminar navegan a serieVer/{id} y serieDel/{id}. La pantalla también muestra la carga y permite reintentar cuando ocurre un error de conexión.
+
+ContenidoSerieEditar usa un mismo formulario para crear y modificar. Si pid es 0, se prepara una serie nueva; si contiene un ID existente, se ejecuta selectSerie y se precargan los datos recibidos. El ID es de solo lectura. Antes de grabar se comprueba que los campos estén completos, la fecha sea válida y la calificación esté entre 1 y 5. Al confirmar se envía POST para crear o PUT para actualizar. La navegación al listado se realiza después de recibir una respuesta correcta.
+
+ContenidoSerieEliminar muestra un AlertDialog antes de borrar el registro. Cancelar vuelve al listado conservando la serie. Confirmar ejecuta deleteSerie, comprueba la respuesta y regresa al listado. Las funciones de apoyo permiten presentar los errores, comprobar los códigos HTTP y volver al listado sin acumular pantallas repetidas.

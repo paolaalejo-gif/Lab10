@@ -1,0 +1,4 @@
+﻿1.2. Permisos en AndroidManifest.xml
+====================================
+
+En AndroidManifest.xml se agregó el permiso android.permission.INTERNET antes de la etiqueta application. Este permiso permite que la aplicación realice las solicitudes HTTP necesarias para comunicarse con la API de Django. Dentro de application también se vinculó el archivo de seguridad de red mediante android:networkSecurityConfig="@xml/network_security_config". En nuestro entorno se añadió además ACCESS_LOCAL_NETWORK, porque el proyecto utiliza target SDK 37 y el servidor del laboratorio pertenece a la red local. La actividad solicita este permiso en Android 17 antes de abrir las pantallas que se conectan al servidor.

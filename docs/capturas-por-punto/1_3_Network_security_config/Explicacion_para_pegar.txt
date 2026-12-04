@@ -1,0 +1,4 @@
+﻿1.3. Configurar network_security_config.xml
+===========================================
+
+Se creó network_security_config.xml en app/src/main/res/xml. La regla base-config mantiene bloqueado el tráfico HTTP sin cifrar de forma general. La regla domain-config permite ese tráfico únicamente hacia 10.0.2.2. Esta dirección representa al equipo anfitrión desde el emulador Android, por lo que permite acceder al servidor Django que se ejecuta en el puerto 8000. El archivo se aplica porque está referenciado desde AndroidManifest.xml. La URL usada por Retrofit es http://10.0.2.2:8000/.

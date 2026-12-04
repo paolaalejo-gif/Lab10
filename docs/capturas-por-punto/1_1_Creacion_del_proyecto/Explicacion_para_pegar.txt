@@ -1,0 +1,4 @@
+﻿1.1. Creación del Proyecto
+==========================
+
+Se creó un proyecto nuevo llamado Lab10 en Android Studio mediante la plantilla Empty Activity, que utiliza Jetpack Compose para construir la interfaz. Se eligió el paquete com.alejo.lab10 y se guardó el proyecto en C:\alejo\Lab10. Esta configuración identifica nuestra aplicación y establece el paquete que usan los archivos Kotlin. Durante el desarrollo se organizaron el modelo y la interfaz de la API en data, las pantallas en view y el tema visual en ui.theme.

@@ -53,6 +53,8 @@ Ejemplo de JSON de creación:
 
 ## Verificación y evidencias
 
+- [Capturas completas organizadas por punto del laboratorio](docs/capturas-por-punto/): 29 imágenes de Android Studio, desde 1.1 hasta 4.1. Cada carpeta incluye una explicación lista para pegar; los archivos largos se muestran en varias tomas consecutivas.
+- [Explicaciones de los nueve puntos](docs/capturas-por-punto/Explicaciones_para_pegar.txt) e [índice de capturas](docs/capturas-por-punto/Indice_de_capturas.txt).
 - Compilación `assembleDebug`: correcta.
 - Análisis `lintDebug`: 0 errores; las advertencias son recomendaciones, principalmente de catálogo de versiones, recursos de plantilla y formato Kotlin.
 - `ValidacionTest`: 6 pruebas aprobadas (bisiesto, fecha inexistente, formato, rating inválido, campos vacíos y longitud máxima).

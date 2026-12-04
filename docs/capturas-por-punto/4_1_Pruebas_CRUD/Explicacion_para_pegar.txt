@@ -1,0 +1,12 @@
+﻿4.1. Ejecutar la aplicación y probar las operaciones CRUD
+=========================================================
+
+Se ejecutó Lab10 en el emulador integrado de Android Studio con el servidor Django activo en el puerto 8000. Desde Inicio se abrió el listado y se consultaron las series Stranger Things y Dark mediante GET /serie.
+
+Para probar la creación se registró Serie Alejo CRUD con fecha 2024-09-22, calificación 4 y categoría Drama. La aplicación envió POST /serie y el servidor respondió 201. El nuevo registro apareció en el listado con el ID 5 asignado por Django.
+
+Después se abrió la edición del registro. La app consultó GET /serie/5 para cargar los datos; se cambió el nombre a Serie Alejo editada, la fecha a 2024-10-10 y la calificación a 5. Al grabar se envió PUT /serie/5, se recibió 200 y el listado mostró los cambios.
+
+Finalmente se abrió el diálogo de eliminación. Se comprobó que Cancelar conserva la serie y, al confirmar la eliminación, se envió DELETE /serie/5. Django respondió 204 y la serie de prueba dejó de aparecer en el listado. Las dos series de referencia permanecieron almacenadas.
+
+La comunicación se realiza a través de SerieApiService: Retrofit envía las solicitudes HTTP y Gson convierte entre los objetos SerieModel y el JSON del servidor. Las funciones suspend permiten esperar las respuestas sin bloquear la interfaz. Después de crear, actualizar o eliminar correctamente, el listado vuelve a consultar la API para mostrar el estado actual de la base de datos.

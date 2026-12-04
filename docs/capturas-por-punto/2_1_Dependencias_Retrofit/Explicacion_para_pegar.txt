@@ -1,0 +1,4 @@
+﻿2.1. Dependencias en build.gradle
+=================================
+
+En nuestro proyecto el archivo del módulo app se llama build.gradle.kts, porque se utiliza Kotlin DSL. En su bloque dependencies se declararon lifecycle-runtime-ktx:2.8.6, kotlinx-coroutines-android:1.7.3, retrofit:2.11.0 y converter-gson:2.11.0, tal como indica la guía. Retrofit permite definir las llamadas a la API mediante una interfaz; Gson convierte los datos JSON en objetos Kotlin y viceversa; las corrutinas permiten esperar las respuestas sin bloquear la interfaz. También se incluyeron Navigation Compose y los iconos de Material para implementar las pantallas, la navegación y las acciones del listado.

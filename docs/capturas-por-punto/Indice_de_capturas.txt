@@ -1,0 +1,29 @@
+﻿1.1 | 1_1_Creacion_del_proyecto/01_Creacion_Empty_Activity.jpg | Creación de Lab10 con Jetpack Compose, paquete com.alejo.lab10 y ubicación C:\alejo\Lab10.
+1.2 | 1_2_Permisos_AndroidManifest/01_Manifest_permisos_y_referencia_XML.jpg | El manifiesto contiene INTERNET, el permiso local requerido por Android 17 y la referencia al XML de seguridad de red.
+1.3 | 1_3_Network_security_config/01_Reglas_HTTP_10_0_2_2.jpg | HTTP se habilita para 10.0.2.2 mediante una excepción específica, manteniendo la regla general de bloqueo.
+2.1 | 2_1_Dependencias_Retrofit/01_Dependencias_modulo_app.jpg | El bloque dependencies contiene las cuatro dependencias indicadas por el laboratorio y las usadas por la navegación Compose.
+2.2 | 2_2_SerieApiService/01_Imports_y_declaracion_interfaz.jpg | Imports de Retrofit y declaración de la interfaz que vincula las funciones Kotlin con los endpoints de Series.
+2.2 | 2_2_SerieApiService/02_Interfaz_CRUD_completa.jpg | Los cinco métodos cubren listado, consulta individual, creación, actualización y eliminación de series.
+2.3 | 2_3_SerieModel/01_Modelo_SerieModel_completo.jpg | El modelo contiene los cinco campos de la API y sus nombres JSON: id, name, release_date, rating y category.
+3.1 | 3_1_ScreenSeries_completo/01_Imports_ScreenSeries.jpg | Imports usados por el listado, el formulario, la confirmación de eliminación y las llamadas al servicio.
+3.1 | 3_1_ScreenSeries_completo/02_Funciones_de_apoyo.jpg | Las funciones de apoyo muestran los errores, comprueban las respuestas HTTP y controlan el regreso al listado.
+3.1 | 3_1_ScreenSeries_completo/03_Listado_carga_API.jpg | El estado guarda la lista y el progreso. LaunchedEffect consulta la API al abrir o actualizar la pantalla.
+3.1 | 3_1_ScreenSeries_completo/04_Listado_diseno_LazyColumn.jpg | La cabecera, el botón Actualizar, los mensajes y LazyColumn presentan los registros recibidos desde Django.
+3.1 | 3_1_ScreenSeries_completo/05_Acciones_editar_eliminar.jpg | Los iconos navegan con el ID del registro a las rutas de edición y eliminación.
+3.1 | 3_1_ScreenSeries_completo/06_Edicion_estado_y_consulta.jpg | El formulario conserva sus campos y consulta el detalle para precargar una serie existente.
+3.1 | 3_1_ScreenSeries_completo/07_Edicion_precarga_y_campos.jpg | Los datos consultados se asignan al formulario; se muestran el ID de solo lectura y los campos editables.
+3.1 | 3_1_ScreenSeries_completo/08_Formulario_validacion_POST_PUT.jpg | Grabar valida los campos, construye SerieModel y decide entre POST y PUT según el valor de pid.
+3.1 | 3_1_ScreenSeries_completo/09_Resultado_guardado_y_dialogo.jpg | Después de guardar correctamente se vuelve al listado. La siguiente función prepara el diálogo de eliminación.
+3.1 | 3_1_ScreenSeries_completo/10_Dialogo_y_DELETE_completos.jpg | El diálogo incluye las acciones Cancelar y Eliminar y ejecuta DELETE únicamente después de confirmar.
+3.2 | 3_2_SeriesApp_completo/01_Imports_y_SeriesApp.jpg | Imports, controlador de navegación y Scaffold que integra las barras y el contenido de la aplicación.
+3.2 | 3_2_SeriesApp_completo/02_Scaffold_y_barra_superior.jpg | Scaffold distribuye la pantalla y BarraSuperior muestra el título SERIES APP con los colores del tema.
+3.2 | 3_2_SeriesApp_completo/03_Barra_inferior_y_FAB.jpg | BarraInferior permite cambiar entre Inicio y Series; BotonFAB abre la creación desde el listado.
+3.2 | 3_2_SeriesApp_completo/04_NavHost_y_rutas_completas.jpg | NavHost vincula cada ruta con su pantalla y entrega el ID a las vistas de edición y eliminación.
+3.2 | 3_2_SeriesApp_completo/05_ApiClient_URL_y_Retrofit.jpg | ApiClient contiene la URL base y construye Retrofit con Gson y SerieApiService para conectar con Django.
+4.1 | 4_1_Pruebas_CRUD/01_Aplicacion_en_ejecucion.jpg | Pantalla de Inicio de Lab10 en el emulador integrado de Android Studio.
+4.1 | 4_1_Pruebas_CRUD/02_Consulta_GET_listado.jpg | GET /serie devuelve los registros Stranger Things y Dark y la aplicación los muestra en el listado.
+4.1 | 4_1_Pruebas_CRUD/03_Creacion_POST_resultado.jpg | POST crea Serie Alejo CRUD. El listado muestra el registro nuevo con el ID 5 asignado por Django.
+4.1 | 4_1_Pruebas_CRUD/04_Editar_registro.jpg | El formulario de edición muestra el ID 5 y los nuevos valores de nombre, fecha y calificación.
+4.1 | 4_1_Pruebas_CRUD/05_Actualizacion_PUT_resultado.jpg | Después de PUT, el listado muestra Serie Alejo editada con fecha 2024-10-10 y calificación 5.
+4.1 | 4_1_Pruebas_CRUD/06_Confirmacion_eliminacion.jpg | Antes de enviar DELETE se solicita confirmar la eliminación y se ofrece la opción Cancelar.
+4.1 | 4_1_Pruebas_CRUD/07_Eliminacion_DELETE_resultado.jpg | Después de DELETE desaparece la serie de prueba y permanecen las dos series de referencia.

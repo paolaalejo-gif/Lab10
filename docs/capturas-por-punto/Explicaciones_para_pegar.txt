@@ -1,0 +1,70 @@
+﻿1.1. Creación del Proyecto
+==========================
+
+Se creó un proyecto nuevo llamado Lab10 en Android Studio mediante la plantilla Empty Activity, que utiliza Jetpack Compose para construir la interfaz. Se eligió el paquete com.alejo.lab10 y se guardó el proyecto en C:\alejo\Lab10. Esta configuración identifica nuestra aplicación y establece el paquete que usan los archivos Kotlin. Durante el desarrollo se organizaron el modelo y la interfaz de la API en data, las pantallas en view y el tema visual en ui.theme.
+
+
+1.2. Permisos en AndroidManifest.xml
+====================================
+
+En AndroidManifest.xml se agregó el permiso android.permission.INTERNET antes de la etiqueta application. Este permiso permite que la aplicación realice las solicitudes HTTP necesarias para comunicarse con la API de Django. Dentro de application también se vinculó el archivo de seguridad de red mediante android:networkSecurityConfig="@xml/network_security_config". En nuestro entorno se añadió además ACCESS_LOCAL_NETWORK, porque el proyecto utiliza target SDK 37 y el servidor del laboratorio pertenece a la red local. La actividad solicita este permiso en Android 17 antes de abrir las pantallas que se conectan al servidor.
+
+
+1.3. Configurar network_security_config.xml
+===========================================
+
+Se creó network_security_config.xml en app/src/main/res/xml. La regla base-config mantiene bloqueado el tráfico HTTP sin cifrar de forma general. La regla domain-config permite ese tráfico únicamente hacia 10.0.2.2. Esta dirección representa al equipo anfitrión desde el emulador Android, por lo que permite acceder al servidor Django que se ejecuta en el puerto 8000. El archivo se aplica porque está referenciado desde AndroidManifest.xml. La URL usada por Retrofit es http://10.0.2.2:8000/.
+
+
+2.1. Dependencias en build.gradle
+=================================
+
+En nuestro proyecto el archivo del módulo app se llama build.gradle.kts, porque se utiliza Kotlin DSL. En su bloque dependencies se declararon lifecycle-runtime-ktx:2.8.6, kotlinx-coroutines-android:1.7.3, retrofit:2.11.0 y converter-gson:2.11.0, tal como indica la guía. Retrofit permite definir las llamadas a la API mediante una interfaz; Gson convierte los datos JSON en objetos Kotlin y viceversa; las corrutinas permiten esperar las respuestas sin bloquear la interfaz. También se incluyeron Navigation Compose y los iconos de Material para implementar las pantallas, la navegación y las acciones del listado.
+
+
+2.2. Crear la interfaz API (SerieApiService.kt)
+===============================================
+
+Se creó SerieApiService en com.alejo.lab10.data. Esta interfaz declara las operaciones que Retrofit enviará al servidor. selectSeries consulta GET /serie y devuelve una lista de SerieModel; selectSerie consulta GET /serie/{id} para obtener un registro. insertSerie envía POST /serie con el objeto de la serie en el cuerpo JSON; updateSerie envía PUT /serie/{id}; y deleteSerie envía DELETE /serie/{id}. La anotación Path coloca el identificador en la URL y Body convierte el objeto Kotlin en el cuerpo de la solicitud. Todas las funciones son suspend para utilizarlas desde corrutinas. En nuestra implementación DELETE devuelve Response<Unit>, ya que Django responde 204 sin contenido al completar la eliminación.
+
+
+2.3. Crear el modelo de datos (SerieModel.kt)
+=============================================
+
+Se creó la data class SerieModel en com.alejo.lab10.data para representar los registros que devuelve Django. Contiene id de tipo Int, name de tipo String, release_date de tipo String, rating de tipo Int y category de tipo String. Las anotaciones SerializedName relacionan cada propiedad con su nombre en el JSON de la API. Este modelo se utiliza tanto para leer los registros recibidos como para enviar los datos al crear o modificar una serie. El identificador definitivo de un registro nuevo lo asigna el servidor.
+
+
+3.1. Pantalla de Series y Edición (ScreenSeries.kt)
+===================================================
+
+En ScreenSeries.kt se implementaron las vistas de listado, creación o edición y eliminación de series. Los imports incorporan los componentes de Compose, navegación, modelos, servicio Retrofit y corrutinas.
+
+ContenidoSeriesListado ejecuta selectSeries dentro de LaunchedEffect al abrir el listado o solicitar una actualización. Los datos recibidos reemplazan la lista del estado, y LazyColumn dibuja una tarjeta por registro con su ID, nombre, categoría, calificación y fecha. Los botones de editar y eliminar navegan a serieVer/{id} y serieDel/{id}. La pantalla también muestra la carga y permite reintentar cuando ocurre un error de conexión.
+
+ContenidoSerieEditar usa un mismo formulario para crear y modificar. Si pid es 0, se prepara una serie nueva; si contiene un ID existente, se ejecuta selectSerie y se precargan los datos recibidos. El ID es de solo lectura. Antes de grabar se comprueba que los campos estén completos, la fecha sea válida y la calificación esté entre 1 y 5. Al confirmar se envía POST para crear o PUT para actualizar. La navegación al listado se realiza después de recibir una respuesta correcta.
+
+ContenidoSerieEliminar muestra un AlertDialog antes de borrar el registro. Cancelar vuelve al listado conservando la serie. Confirmar ejecuta deleteSerie, comprueba la respuesta y regresa al listado. Las funciones de apoyo permiten presentar los errores, comprobar los códigos HTTP y volver al listado sin acumular pantallas repetidas.
+
+
+3.2. Navegación y Layout de la Aplicación (SeriesApp.kt)
+========================================================
+
+SeriesApp organiza la interfaz con Scaffold e incorpora la barra superior, la barra inferior, el botón flotante y el contenido de las pantallas. rememberNavController permite controlar el destino actual. La barra superior muestra SERIES APP, mientras que la barra inferior permite cambiar entre Inicio y Series y actualiza la opción seleccionada según la ruta.
+
+El botón flotante se muestra en el listado de Series y abre serieNuevo para registrar una serie. NavHost define inicio, series, serieNuevo, serieVer/{id} y serieDel/{id}. Los argumentos id se reciben como enteros y se entregan a las funciones de edición o eliminación.
+
+En nuestro proyecto la creación de Retrofit se centralizó en ApiClient.kt, que configura http://10.0.2.2:8000/, añade GsonConverterFactory y crea SerieApiService. SeriesApp obtiene este servicio mediante remember { ApiClient.series } y lo comparte con las pantallas. Así, la configuración de la conexión se mantiene en un solo lugar y las pantallas utilizan el mismo servicio.
+
+
+4.1. Ejecutar la aplicación y probar las operaciones CRUD
+=========================================================
+
+Se ejecutó Lab10 en el emulador integrado de Android Studio con el servidor Django activo en el puerto 8000. Desde Inicio se abrió el listado y se consultaron las series Stranger Things y Dark mediante GET /serie.
+
+Para probar la creación se registró Serie Alejo CRUD con fecha 2024-09-22, calificación 4 y categoría Drama. La aplicación envió POST /serie y el servidor respondió 201. El nuevo registro apareció en el listado con el ID 5 asignado por Django.
+
+Después se abrió la edición del registro. La app consultó GET /serie/5 para cargar los datos; se cambió el nombre a Serie Alejo editada, la fecha a 2024-10-10 y la calificación a 5. Al grabar se envió PUT /serie/5, se recibió 200 y el listado mostró los cambios.
+
+Finalmente se abrió el diálogo de eliminación. Se comprobó que Cancelar conserva la serie y, al confirmar la eliminación, se envió DELETE /serie/5. Django respondió 204 y la serie de prueba dejó de aparecer en el listado. Las dos series de referencia permanecieron almacenadas.
+
+La comunicación se realiza a través de SerieApiService: Retrofit envía las solicitudes HTTP y Gson convierte entre los objetos SerieModel y el JSON del servidor. Las funciones suspend permiten esperar las respuestas sin bloquear la interfaz. Después de crear, actualizar o eliminar correctamente, el listado vuelve a consultar la API para mostrar el estado actual de la base de datos.

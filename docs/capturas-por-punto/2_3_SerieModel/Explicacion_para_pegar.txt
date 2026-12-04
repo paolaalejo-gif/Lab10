@@ -1,0 +1,4 @@
+﻿2.3. Crear el modelo de datos (SerieModel.kt)
+=============================================
+
+Se creó la data class SerieModel en com.alejo.lab10.data para representar los registros que devuelve Django. Contiene id de tipo Int, name de tipo String, release_date de tipo String, rating de tipo Int y category de tipo String. Las anotaciones SerializedName relacionan cada propiedad con su nombre en el JSON de la API. Este modelo se utiliza tanto para leer los registros recibidos como para enviar los datos al crear o modificar una serie. El identificador definitivo de un registro nuevo lo asigna el servidor.

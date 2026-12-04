@@ -1,0 +1,4 @@
+﻿2.2. Crear la interfaz API (SerieApiService.kt)
+===============================================
+
+Se creó SerieApiService en com.alejo.lab10.data. Esta interfaz declara las operaciones que Retrofit enviará al servidor. selectSeries consulta GET /serie y devuelve una lista de SerieModel; selectSerie consulta GET /serie/{id} para obtener un registro. insertSerie envía POST /serie con el objeto de la serie en el cuerpo JSON; updateSerie envía PUT /serie/{id}; y deleteSerie envía DELETE /serie/{id}. La anotación Path coloca el identificador en la URL y Body convierte el objeto Kotlin en el cuerpo de la solicitud. Todas las funciones son suspend para utilizarlas desde corrutinas. En nuestra implementación DELETE devuelve Response<Unit>, ya que Django responde 204 sin contenido al completar la eliminación.

@@ -1,0 +1,9 @@
+﻿CAPTURAS PARA REEMPLAZAR LAS DE LA PARTE GUIADA DE ANDROID
+
+Orden: 1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 3.1, 3.2 y 4.1.
+Cada carpeta contiene sus imágenes y una explicación lista para copiar en ese punto del laboratorio.
+En 3.1 y 3.2, las capturas numeradas continúan el código de arriba hacia abajo para mostrarlo completo.
+Las líneas largas se ajustaron visualmente en el editor de Android Studio; el código del proyecto se conserva.
+Las capturas de 4.1 corresponden al recorrido CRUD real comprobado en el emulador.
+Todos los ejemplos corresponden a Lab10, paquete com.alejo.lab10, API /serie y servidor 10.0.2.2:8000.
+Indice_de_capturas.txt relaciona cada imagen con su punto y descripción. El texto completo para pegar está en los TXT.
