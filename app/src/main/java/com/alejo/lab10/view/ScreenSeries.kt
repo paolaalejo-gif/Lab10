@@ -26,10 +26,13 @@ import retrofit2.HttpException
 import retrofit2.Response
 import java.io.IOException
 
-private fun mensajeError(e: Exception): String = when (e) {
+private fun mensajeError(e: Exception): String {
+    android.util.Log.e("Lab10", "Error al acceder a la API", e)
+    return when (e) {
     is IOException -> "No se pudo conectar. Verifica que Django esté activo en el puerto 8000 y vuelve a intentar."
     is HttpException -> "El servidor respondió HTTP ${e.code()}. Revisa los datos o vuelve a intentar."
     else -> "No se pudo completar la operación. Vuelve a intentar."
+    }
 }
 
 private fun <T> Response<T>.exigirExito(): Response<T> {
