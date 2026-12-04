@@ -6,6 +6,8 @@ class SerieSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class MedicamentoSerializer(serializers.ModelSerializer):
+    cantidad = serializers.IntegerField(min_value=0, max_value=2147483647)
+
     class Meta:
         model = Medicamento
         fields = ('id', 'nombre', 'presentacion', 'cantidad', 'ubicacion')
