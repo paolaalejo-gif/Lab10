@@ -31,7 +31,7 @@ fun SeriesApp() {
 @Composable
 fun BarraSuperior() {
     CenterAlignedTopAppBar(title = { Text("SERIES APP", fontWeight = FontWeight.Bold) },
-        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+        colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primary,
             titleContentColor = MaterialTheme.colorScheme.onPrimary))
 }
