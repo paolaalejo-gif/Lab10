@@ -24,4 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Lab10"
 include(":app")
- 
+include(":dispensalud")
+include(":bookshelf")
