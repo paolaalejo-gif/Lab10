@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Lab10"
 include(":app")
+ 

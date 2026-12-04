@@ -1,4 +1,4 @@
-package com.tecsup.lab10
+package com.alejo.lab10
 
 import org.junit.Test
 

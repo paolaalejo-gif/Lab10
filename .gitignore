@@ -13,3 +13,12 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+.idea/
+.kotlin/
+**/build/
+*.db
+*.sqlite3
+__pycache__/
+.venv/
+work/

@@ -1,4 +1,4 @@
-package com.tecsup.lab10.ui.theme
+package com.alejo.lab10.ui.theme
 
 import android.app.Activity
 import android.os.Build
