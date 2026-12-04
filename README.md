@@ -59,6 +59,7 @@ Ejemplo de JSON de creación:
 - `SeriesCrudTest`: prueba aprobada contra Django real. Crea su propio registro, lo edita, cancela una eliminación y finalmente lo elimina.
 - Todas las capturas JPG provienen de la ventana de **Android Studio**; las pruebas muestran su emulador integrado.
 - [Video del CRUD real (2 min 42 s, sin audio)](docs/evidencias/Lab10-CRUD-Alejo.mp4).
+- [Informe con las 20 capturas de Android Studio](docs/Lab10_Alejo_evidencias_1_a_4_1.pdf).
 - [Capturas y resultados de ejecución](docs/evidencias/).
 - [Extracto de respuestas HTTP de Django](docs/evidencias/peticiones-serie.txt).
 
